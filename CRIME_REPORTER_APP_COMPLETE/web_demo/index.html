@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural Crime Reporter - Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <i class="fas fa-shield-alt splash-icon"></i>
+            <h1>Crime Reporter</h1>
+            <p>Report crimes in your area</p>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Language Selection Screen -->
+    <div id="language-screen" class="screen">
+        <div class="container">
+            <i class="fas fa-language language-icon"></i>
+            <h2>Select Your Language</h2>
+            <p class="subtitle">अपनी भाषा चुनें</p>
+
+            <div class="language-buttons">
+                <button class="language-btn" onclick="selectLanguage('en')">
+                    <span class="flag">🇺🇸</span>
+                    <span class="lang-name">English</span>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('hi')">
+                    <span class="flag">🇮🇳</span>
+                    <span class="lang-name">हिन्दी (Hindi)</span>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('ta')">
+                    <span class="flag">🇮🇳</span>
+                    <span class="lang-name">தமிழ் (Tamil)</span>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('te')">
+                    <span class="flag">🇮🇳</span>
+                    <span class="lang-name">తెలుగు (Telugu)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="container">
+            <i class="fas fa-shield-alt app-icon"></i>
+            <h1 class="app-title" data-translate="app_name">Crime Reporter</h1>
+            <p class="welcome" data-translate="welcome">Welcome</p>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email" data-translate-placeholder="email" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" data-translate-placeholder="password" required>
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword('login-password')"></i>
+                </div>
+
+                <a href="#" class="forgot-link" data-translate="forgot_password">Forgot Password?</a>
+
+                <button type="submit" class="btn-primary" data-translate="login">Login</button>
+            </form>
+
+            <p class="signup-link">
+                <span data-translate="dont_have_account">Don't have an account?</span>
+                <a href="#" onclick="showScreen('register-screen')" data-translate="sign_up">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Screen -->
+    <div id="register-screen" class="screen">
+        <div class="header">
+            <button class="back-btn" onclick="showScreen('login-screen')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2 data-translate="register">Register</h2>
+        </div>
+
+        <div class="container">
+            <i class="fas fa-user-plus app-icon"></i>
+
+            <form id="register-form" onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Name" data-translate-placeholder="name" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email" data-translate-placeholder="email" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" placeholder="Phone Number" data-translate-placeholder="phone" pattern="[0-9]{10}" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="register-password" placeholder="Password" data-translate-placeholder="password" minlength="6" required>
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword('register-password')"></i>
+                </div>
+
+                <button type="submit" class="btn-primary" data-translate="register">Register</button>
+            </form>
+
+            <p class="signup-link">
+                <span data-translate="already_have_account">Already have an account?</span>
+                <a href="#" onclick="showScreen('login-screen')" data-translate="login">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home-screen" class="screen">
+        <div class="header">
+            <h2 data-translate="app_name">Crime Reporter</h2>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="showLanguageMenu()">
+                    <i class="fas fa-language"></i>
+                </button>
+                <button class="icon-btn" onclick="handleLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="filter-chips" id="filter-chips">
+            <button class="chip active" onclick="filterCrimes('all')" data-translate="all">All</button>
+            <button class="chip" onclick="filterCrimes('theft')" data-translate="theft">Theft</button>
+            <button class="chip" onclick="filterCrimes('accident')" data-translate="accident">Accident</button>
+            <button class="chip" onclick="filterCrimes('harassment')" data-translate="harassment">Harassment</button>
+            <button class="chip" onclick="filterCrimes('violence')" data-translate="violence">Violence</button>
+        </div>
+
+        <div class="crime-list" id="crime-list">
+            <!-- Crime cards will be inserted here by JavaScript -->
+        </div>
+
+        <button class="fab" onclick="showScreen('report-screen')">
+            <i class="fas fa-plus"></i>
+            <span data-translate="report_crime">Report Crime</span>
+        </button>
+    </div>
+
+    <!-- Report Crime Screen -->
+    <div id="report-screen" class="screen">
+        <div class="header">
+            <button class="back-btn" onclick="showScreen('home-screen')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2 data-translate="report_crime">Report Crime</h2>
+        </div>
+
+        <div class="container">
+            <form id="report-form" onsubmit="handleReportSubmit(event)">
+                <div class="input-group">
+                    <i class="fas fa-folder"></i>
+                    <select id="crime-type" required>
+                        <option value="" disabled selected data-translate="crime_type">Crime Type</option>
+                        <option value="theft" data-translate="theft">Theft</option>
+                        <option value="accident" data-translate="accident">Accident</option>
+                        <option value="harassment" data-translate="harassment">Harassment</option>
+                        <option value="violence" data-translate="violence">Violence</option>
+                        <option value="property_damage" data-translate="property_damage">Property Damage</option>
+                        <option value="missing_person" data-translate="missing_person">Missing Person</option>
+                        <option value="other" data-translate="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-align-left"></i>
+                    <textarea id="description" rows="4" placeholder="Describe what happened..." data-translate-placeholder="description" required></textarea>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" id="location" placeholder="Location" data-translate-placeholder="location" required>
+                    <i class="fas fa-location-crosshairs get-location" onclick="getCurrentLocation()"></i>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="victim-name" placeholder="Victim Name (Optional)" data-translate-placeholder="victim_name">
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="victim-phone" placeholder="Victim Phone (Optional)" data-translate-placeholder="victim_phone">
+                </div>
+
+                <button type="button" class="btn-outlined" onclick="capturePhoto()">
+                    <i class="fas fa-camera"></i>
+                    <span data-translate="add_photo">Add Photo</span>
+                </button>
+
+                <div id="photo-preview" class="photo-preview" style="display: none;">
+                    <img id="preview-img" src="" alt="Preview">
+                </div>
+
+                <button type="submit" class="btn-primary" data-translate="submit_report">Submit Report</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

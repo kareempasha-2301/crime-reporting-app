@@ -1,0 +1,508 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Splash Screen */
+#splash-screen {
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.splash-content {
+    text-align: center;
+    color: white;
+}
+
+.splash-icon {
+    font-size: 100px;
+    margin-bottom: 20px;
+}
+
+.splash-content h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.splash-content p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 50px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Container */
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* Header */
+.header {
+    background: #2196F3;
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.header h2 {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.back-btn, .icon-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Language Selection */
+.language-icon {
+    font-size: 80px;
+    color: #2196F3;
+    text-align: center;
+    display: block;
+    margin: 0 auto 30px;
+}
+
+.container h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 50px;
+    font-size: 18px;
+}
+
+.language-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.language-btn {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 16px;
+}
+
+.language-btn:hover {
+    border-color: #2196F3;
+    background: #f0f7ff;
+}
+
+.language-btn .flag {
+    font-size: 30px;
+    margin-right: 20px;
+}
+
+.language-btn .lang-name {
+    font-weight: 600;
+}
+
+/* App Icon */
+.app-icon {
+    font-size: 80px;
+    color: #2196F3;
+    text-align: center;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.app-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.welcome {
+    text-align: center;
+    color: #666;
+    margin-bottom: 50px;
+    font-size: 16px;
+}
+
+/* Input Groups */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    width: 100%;
+    padding: 16px 16px 16px 48px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.input-group textarea {
+    resize: vertical;
+    padding-top: 16px;
+}
+
+.input-group select {
+    appearance: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 9L1 4h10z'/%3E%3C/svg%3E") no-repeat right 16px center;
+}
+
+.toggle-password,
+.get-location {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #666;
+}
+
+.forgot-link {
+    display: block;
+    text-align: right;
+    color: #2196F3;
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Buttons */
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background: #1976D2;
+}
+
+.btn-outlined {
+    width: 100%;
+    padding: 16px;
+    background: white;
+    color: #2196F3;
+    border: 2px solid #2196F3;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-outlined:hover {
+    background: #f0f7ff;
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+}
+
+.signup-link a {
+    color: #2196F3;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Filter Chips */
+.filter-chips {
+    padding: 16px 20px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-chips::-webkit-scrollbar {
+    height: 0;
+}
+
+.chip {
+    padding: 8px 16px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.chip.active {
+    background: #2196F3;
+    color: white;
+    border-color: #2196F3;
+}
+
+.chip:hover:not(.active) {
+    background: #f0f7ff;
+    border-color: #2196F3;
+}
+
+/* Crime List */
+.crime-list {
+    padding: 16px;
+    padding-bottom: 100px;
+}
+
+.crime-card {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.crime-header {
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.crime-icon-container {
+    background: #e3f2fd;
+    padding: 10px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.crime-icon {
+    font-size: 24px;
+    color: #2196F3;
+}
+
+.crime-info {
+    flex: 1;
+}
+
+.crime-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.crime-date {
+    font-size: 12px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.status-investigating {
+    background: #e3f2fd;
+    color: #2196F3;
+}
+
+.status-resolved {
+    background: #e8f5e9;
+    color: #4caf50;
+}
+
+.crime-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.crime-body {
+    padding: 16px;
+}
+
+.crime-description {
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.crime-location,
+.crime-reporter {
+    font-size: 13px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+/* FAB */
+.fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.fab:hover {
+    background: #1976D2;
+    transform: scale(1.05);
+}
+
+/* Photo Preview */
+.photo-preview {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.photo-preview img {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.empty-state i {
+    font-size: 80px;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+.empty-state p {
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 16px;
+    }
+
+    .fab span {
+        display: none;
+    }
+
+    .fab {
+        padding: 16px;
+        border-radius: 50%;
+        width: 56px;
+        height: 56px;
+        justify-content: center;
+    }
+}
